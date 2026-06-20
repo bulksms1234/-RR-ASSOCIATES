@@ -1,0 +1,591 @@
+This is a complete, multi-page HTML website for RR ASSOCIATES, a tax consultancy firm. It includes a homepage, privacy policy, terms and conditions, and a contact page, all styled with a professional and modern look.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RR ASSOCIATES – Tax Consultants</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ----- HEADER / NAVIGATION ----- */
+        header {
+            background: #0b2a3b;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-placeholder {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(145deg, #1e4a5f, #0f2f40);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: #f5c842;
+            border: 2px solid #f5c842;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            font-size: 0.85rem;
+            color: #b6d4e0;
+            display: block;
+            margin-top: -4px;
+            font-weight: 300;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+        }
+        nav a {
+            color: #e6f0f5;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        nav a:hover, nav a.active {
+            border-bottom-color: #f5c842;
+            color: white;
+        }
+
+        /* ----- PAGE SECTIONS (common) ----- */
+        .page-section {
+            display: none;
+            padding: 3rem 0;
+            animation: fade 0.25s ease;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #0b2a3b;
+            border-left: 6px solid #f5c842;
+            padding-left: 18px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        /* ----- HOME (hero) ----- */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1 1 300px;
+        }
+        .hero-content h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #0b2a3b;
+            line-height: 1.2;
+        }
+        .hero-content h2 i {
+            color: #f5c842;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin: 1.2rem 0;
+            color: #334155;
+        }
+        .hero-badge {
+            background: #e9f0f5;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 500;
+            color: #0b2a3b;
+        }
+        .hero-badge i {
+            color: #b98a2b;
+            margin-right: 8px;
+        }
+
+        .hero-logo-card {
+            flex: 1 1 280px;
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            text-align: center;
+            border: 1px solid #e2edf3;
+        }
+        .hero-logo-card .big-logo {
+            font-size: 4.2rem;
+            background: #0b2a3b;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f5c842;
+            border: 4px solid #f5c842;
+            font-weight: 700;
+        }
+        .hero-logo-card h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        .hero-logo-card .tag {
+            color: #5b6f82;
+            font-size: 0.95rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .info-item {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid #e9f0f5;
+        }
+        .info-item i {
+            color: #0b2a3b;
+            font-size: 1.3rem;
+            margin-right: 10px;
+            width: 28px;
+        }
+        .info-item strong {
+            display: inline-block;
+            min-width: 70px;
+            color: #1f3b4b;
+        }
+
+        /* ----- CONTACT PAGE ----- */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+        }
+        .contact-details {
+            flex: 1 1 280px;
+        }
+        .contact-details .detail-block {
+            margin-bottom: 1.8rem;
+        }
+        .contact-details i {
+            width: 32px;
+            color: #0b2a3b;
+            font-size: 1.3rem;
+        }
+        .contact-form {
+            flex: 2 1 320px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 1rem;
+            border: 1px solid #d6e2ea;
+            border-radius: 40px;
+            font-size: 1rem;
+            background: white;
+            transition: 0.2s;
+        }
+        .contact-form textarea {
+            border-radius: 20px;
+            min-height: 120px;
+            resize: vertical;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: #0b2a3b;
+            box-shadow: 0 0 0 3px rgba(11,42,59,0.1);
+        }
+        .btn {
+            background: #0b2a3b;
+            border: none;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #0b2a3b;
+        }
+        .btn:hover {
+            background: #1e4a5f;
+            border-color: #1e4a5f;
+        }
+
+        .map-placeholder {
+            background: #e2edf3;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            color: #1f3b4b;
+            margin-top: 1rem;
+        }
+
+        /* ----- PRIVACY & TERMS ----- */
+        .legal-content h3 {
+            margin-top: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #0b2a3b;
+        }
+        .legal-content p, .legal-content li {
+            color: #1e293b;
+        }
+        .legal-content ul {
+            padding-left: 1.8rem;
+            margin: 0.8rem 0;
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            background: #0b2a3b;
+            color: #cbdde8;
+            padding: 2rem 0 1rem;
+            margin-top: 2rem;
+        }
+        .footer-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        .footer-flex div {
+            flex: 1 1 180px;
+        }
+        .footer-flex h4 {
+            color: white;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .footer-flex a {
+            color: #b6d4e0;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 20px;
+        }
+        .footer-flex a:hover {
+            color: #f5c842;
+        }
+        .copyright {
+            border-top: 1px solid #1f4053;
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #95b3c2;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .header-flex {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            nav {
+                width: 100%;
+                justify-content: space-around;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .logo-text h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo-area">
+            <div class="logo-placeholder">RR</div>
+            <div class="logo-text">
+                <h1>RR ASSOCIATES</h1>
+                <span>TAX CONSULTANTS</span>
+            </div>
+        </div>
+        <nav id="mainNav">
+            <a href="#" class="active" data-page="home">Home</a>
+            <a href="#" data-page="privacy">Privacy Policy</a>
+            <a href="#" data-page="terms">Terms & Conditions</a>
+            <a href="#" data-page="contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- ======= HOME ======= -->
+    <section id="page-home" class="page-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-shield-alt"></i> Trusted tax solutions</div>
+                <h2><i class="fas fa-file-invoice"></i> Expertise in <br>Tax Consultancy</h2>
+                <p>RR ASSOCIATES – Your partner in navigating complex tax regulations with clarity and confidence.</p>
+                <div style="margin: 1.5rem 0;">
+                    <span style="background: #f5c842; color: #0b2a3b; padding: 6px 18px; border-radius: 40px; font-weight: 600;">ISO 9001:2024</span>
+                </div>
+                <a href="#" class="btn" data-page="contact" style="display: inline-block; text-decoration: none;">Get in touch <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-logo-card">
+                <div class="big-logo">RR</div>
+                <h3>RR ASSOCIATES</h3>
+                <p class="tag"><i class="fas fa-balance-scale"></i> TAX CONSULTANTS</p>
+                <hr style="margin: 1rem 0; border-color: #eef4f8;">
+                <p style="font-size: 0.9rem; color: #2c3e4e;"><i class="fas fa-map-pin"></i> B-45, TULIP ENCLAVE, CENTRAL SPINE, VIDHYADHAR NAGAR, JAIPUR</p>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item"><i class="fas fa-envelope"></i> <strong>Email:</strong> RRASSOCIATESJPR@GMAIL.COM</div>
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> B-45, Tulip Enclave, Central Spine, Vidhyadhar Nagar, Jaipur</div>
+            <div class="info-item"><i class="fas fa-phone-alt"></i> <strong>Phone:</strong> +91-141-XXX-XXXX</div>
+        </div>
+
+        <div style="background: #eaf1f7; border-radius: 20px; padding: 2rem; margin-top: 2rem; text-align: center;">
+            <h3 style="color: #0b2a3b;"><i class="fas fa-handshake"></i> Why RR ASSOCIATES?</h3>
+            <p style="max-width: 600px; margin: 0.5rem auto;">We provide end-to-end tax consultancy for individuals and businesses, ensuring compliance and maximising savings.</p>
+        </div>
+    </section>
+
+    <!-- ======= PRIVACY POLICY ======= -->
+    <section id="page-privacy" class="page-section">
+        <div class="card legal-content">
+            <h2 class="section-title"><i class="fas fa-lock" style="margin-right: 12px;"></i>Privacy Policy</h2>
+            <p><strong>Last updated:</strong> June 2026</p>
+            <p>RR ASSOCIATES (hereinafter “we”, “our”, “us”) is committed to protecting your privacy. This policy explains how we collect, use, and safeguard your personal information.</p>
+            <h3>1. Information we collect</h3>
+            <p>We may collect personal data such as your name, email address, phone number, and any information you provide via our contact form or email correspondence.</p>
+            <h3>2. How we use your information</h3>
+            <ul>
+                <li>To respond to your inquiries and provide consultancy services.</li>
+                <li>To send periodic emails regarding updates, tax alerts, or service information.</li>
+                <li>To improve our website and client experience.</li>
+            </ul>
+            <h3>3. Data security</h3>
+            <p>We implement appropriate technical and organisational measures to protect your data against unauthorised access, alteration, or disclosure.</p>
+            <h3>4. Third-party sharing</h3>
+            <p>We do not sell, trade, or rent your personal information to third parties. We may share data with trusted service providers who assist us in operating our website or conducting business, provided they agree to keep the information confidential.</p>
+            <h3>5. Your rights</h3>
+            <p>You have the right to access, correct, or delete your personal data held by us. Please contact us at RRASSOCIATESJPR@GMAIL.COM for any such requests.</p>
+            <p><em>This policy may be updated from time to time. Please review periodically.</em></p>
+        </div>
+    </section>
+
+    <!-- ======= TERMS & CONDITIONS ======= -->
+    <section id="page-terms" class="page-section">
+        <div class="card legal-content">
+            <h2 class="section-title"><i class="fas fa-file-contract" style="margin-right: 12px;"></i>Terms & Conditions</h2>
+            <p><strong>Effective date:</strong> June 2026</p>
+            <p>By using the website of RR ASSOCIATES, you agree to comply with the following terms and conditions.</p>
+            <h3>1. Acceptance of terms</h3>
+            <p>Your access to and use of this website is conditioned on your acceptance of and compliance with these terms. If you do not agree, please refrain from using our site.</p>
+            <h3>2. Intellectual property</h3>
+            <p>All content, logos, graphics, and materials on this site are the property of RR ASSOCIATES and protected by copyright laws. You may not reproduce, distribute, or use any content without prior written permission.</p>
+            <h3>3. Disclaimer of warranties</h3>
+            <p>The information provided on this website is for general informational purposes only and does not constitute professional tax advice. We recommend consulting a qualified professional for your specific situation.</p>
+            <h3>4. Limitation of liability</h3>
+            <p>RR ASSOCIATES shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use of this website or reliance on any information provided.</p>
+            <h3>5. Governing law</h3>
+            <p>These terms are governed by the laws of India, and any disputes shall be subject to the exclusive jurisdiction of the courts in Jaipur, Rajasthan.</p>
+            <h3>6. Changes to terms</h3>
+            <p>We reserve the right to update these terms at any time. Your continued use of the site constitutes acceptance of the updated terms.</p>
+        </div>
+    </section>
+
+    <!-- ======= CONTACT ======= -->
+    <section id="page-contact" class="page-section">
+        <h2 class="section-title"><i class="fas fa-address-card" style="margin-right: 12px;"></i>Contact Us</h2>
+        <div class="contact-flex">
+            <div class="contact-details">
+                <div class="detail-block"><i class="fas fa-envelope"></i> <strong>Email:</strong> RRASSOCIATESJPR@GMAIL.COM</div>
+                <div class="detail-block"><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> B-45, TULIP ENCLAVE, CENTRAL SPINE, VIDHYADHAR NAGAR, JAIPUR - 302039, RAJASTHAN</div>
+                <div class="detail-block"><i class="fas fa-phone"></i> <strong>Phone:</strong> +91-141-XXX-XXXX</div>
+                <div class="detail-block"><i class="fas fa-clock"></i> <strong>Working hours:</strong> Mon–Sat, 10:00 AM – 6:00 PM (IST)</div>
+                <div class="map-placeholder">
+                    <i class="fas fa-map" style="font-size: 2rem; color: #0b2a3b;"></i>
+                    <p><strong>📍 B-45, Tulip Enclave, Central Spine, Vidhyadhar Nagar, Jaipur</strong></p>
+                    <p style="font-size: 0.9rem;">Find us on Google Maps</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <div class="card" style="padding: 1.8rem;">
+                    <h3 style="margin-bottom: 1rem;">Send a message</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Full name" required>
+                        <input type="email" placeholder="Email address" required>
+                        <input type="text" placeholder="Subject">
+                        <textarea placeholder="How can we help you?" required></textarea>
+                        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit</button>
+                    </form>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #4b5f6e;"><i class="fas fa-check-circle" style="color: #1d7a3d;"></i> We'll respond within 24 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-flex">
+            <div>
+                <h4>RR ASSOCIATES</h4>
+                <p style="font-size: 0.9rem;">Tax Consultants · Jaipur</p>
+                <p style="font-size: 0.85rem; margin-top: 6px;"><i class="fas fa-envelope"></i> RRASSOCIATESJPR@GMAIL.COM</p>
+            </div>
+            <div>
+                <h4>Quick links</h4>
+                <a href="#" data-page="home">Home</a><br>
+                <a href="#" data-page="privacy">Privacy Policy</a><br>
+                <a href="#" data-page="terms">Terms & Conditions</a><br>
+                <a href="#" data-page="contact">Contact</a>
+            </div>
+            <div>
+                <h4>Visit us</h4>
+                <p style="font-size: 0.9rem;">B-45, Tulip Enclave, Central Spine,<br>Vidhyadhar Nagar, Jaipur - 302039</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 RR ASSOCIATES. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #f5c842;"></i> in Jaipur</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        const navLinks = document.querySelectorAll('#mainNav a');
+        const sections = {
+            home: document.getElementById('page-home'),
+            privacy: document.getElementById('page-privacy'),
+            terms: document.getElementById('page-terms'),
+            contact: document.getElementById('page-contact')
+        };
+
+        // also catch any internal links with data-page
+        const allPageTriggers = document.querySelectorAll('[data-page]');
+
+        function showPage(pageId) {
+            // hide all sections
+            Object.values(sections).forEach(sec => sec.classList.remove('active'));
+            // show target
+            if (sections[pageId]) {
+                sections[pageId].classList.add('active');
+            }
+            // update nav active class
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            // scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // navigation clicks
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.dataset.page;
+                if (page) showPage(page);
+            });
+        });
+
+        // any element with data-page (e.g. buttons)
+        allPageTriggers.forEach(el => {
+            el.addEventListener('click', function(e) {
+                const page = this.dataset.page;
+                if (page && sections[page]) {
+                    e.preventDefault();
+                    showPage(page);
+                }
+            });
+        });
+
+        // contact form dummy
+        const form = document.getElementById('contactForm');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for reaching out! We will get back to you shortly.\n\n— RR ASSOCIATES');
+                this.reset();
+            });
+        }
+
+        // set default home (already active)
+    })();
+</script>
+
+</body>
+</html>
+```
